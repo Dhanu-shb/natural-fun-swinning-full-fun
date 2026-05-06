@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farming — Dhanush </title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --earth:   #2e1c0e;
+    --mud:     #6b4226;
+    --clay:    #a0522d;
+    --golden:  #d4a017;
+    --paddy:   #8fb339;
+    --green:   #4a7c2f;
+    --deep:    #1a3a0e;
+    --cream:   #f5eed8;
+    --white:   #fefcf5;
+    --light:   #f0e8d0;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--earth);
+    font-family: 'Crimson Pro', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(26,58,14,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212,160,23,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--golden); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,238,216,0.75);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--golden); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--deep);
+  }
+
+  /* hero background video */
+  .hero-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,58,14,0.55) 0%, rgba(26,58,14,0.2) 50%, rgba(20,10,4,0.8) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,160,23,0.18);
+    border: 1px solid rgba(212,160,23,0.5);
+    color: var(--golden);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 7px 20px;
+    border-radius: 40px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp .8s ease forwards .3s;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(54px, 10vw, 118px);
+    font-weight: 900;
+    line-height: .92;
+    color: var(--cream);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp .9s ease forwards .55s;
+  }
+  .hero-title em { color: var(--golden); font-style: italic; display: block; }
+  .hero-sub {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(245,238,216,.82);
+    max-width: 520px;
+    margin: 0 auto 44px;
+    line-height: 1.65;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards .8s;
+  }
+  .hero-scroll {
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.1s;
+  }
+  .hero-scroll a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--golden);
+    text-decoration: none;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--golden);
+    display: inline-block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  .section-head { margin-bottom: 52px; }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4.5vw, 60px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .section-desc {
+    font-size: 18px;
+    line-height: 1.75;
+    color: #6a4e35;
+    max-width: 640px;
+    margin-top: 16px;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--earth);
+    padding: 44px 60px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--golden);
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(245,238,216,.55);
+    margin-top: 7px;
+  }
+
+  /* ── FEATURED VIDEO ── */
+  .featured {
+    padding: 100px 60px;
+    background: var(--light);
+  }
+  .featured-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .featured-player {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(46,28,14,.35);
+    background: #000;
+  }
+  .featured-player video {
+    width: 100%;
+    display: block;
+    border-radius: 6px;
+  }
+  .featured-player::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--golden), var(--green));
+    z-index: -1;
+  }
+  .featured-info .section-tag { color: var(--green); }
+  .featured-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .featured-info p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #6a4e35;
+    margin-bottom: 16px;
+  }
+
+  /* ── VIDEO GRID ── */
+  .video-gallery {
+    padding: 100px 60px;
+    background: var(--white);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+    margin-top: 52px;
+  }
+  .video-card {
+    background: var(--earth);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(46,28,14,.18);
+    transition: transform .35s ease, box-shadow .35s ease;
+    position: relative;
+  }
+  .video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(46,28,14,.3);
+  }
+  .video-card video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #111;
+  }
+  .video-card-body { padding: 20px 22px 24px; }
+  .video-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .25em;
+    color: var(--golden);
+    margin-bottom: 6px;
+  }
+  .video-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .video-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(245,238,216,.65);
+  }
+  .video-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(212,160,23,.15);
+    border: 1px solid rgba(212,160,23,.35);
+    color: var(--golden);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  /* play button overlay */
+  .play-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.28);
+    opacity: 1;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  .video-card:hover .play-overlay { opacity: 0; }
+  .play-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: rgba(212,160,23,.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .play-circle svg { width:20px; height:20px; fill: #fff; margin-left:3px; }
+
+  /* ── FULL-WIDTH VIDEO SHOWCASE ── */
+  .showcase {
+    padding: 100px 60px;
+    background: var(--earth);
+  }
+  .showcase .section-tag { color: var(--golden); }
+  .showcase .section-title { color: var(--cream); }
+  .showcase .section-desc { color: rgba(245,238,216,.7); }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 52px;
+  }
+  .showcase-item {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+  }
+  .showcase-item video {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: opacity .3s;
+  }
+  .showcase-item:hover video { opacity: .85; }
+  .showcase-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 40px 24px 20px;
+    background: linear-gradient(to top, rgba(20,10,4,.85), transparent);
+    color: var(--cream);
+  }
+  .showcase-label h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .showcase-label p { font-size: 14px; opacity: .75; }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 100px 60px;
+    background: var(--light);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-text .section-desc { margin-top: 20px; }
+  .about-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #6a4e35;
+    margin-top: 16px;
+  }
+  .about-cards { display:flex; flex-direction:column; gap:20px; }
+  .about-card {
+    background: var(--earth);
+    border-radius: 6px;
+    padding: 28px 32px;
+    color: var(--cream);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: transform .3s;
+  }
+  .about-card:hover { transform: translateX(6px); }
+  .about-card-icon { font-size: 36px; flex-shrink: 0; }
+  .about-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--golden);
+    margin-bottom: 8px;
+  }
+  .about-card p { font-size: 14px; line-height: 1.65; opacity: .8; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 100px 60px;
+    background: var(--deep);
+    color: var(--cream);
+    text-align: center;
+  }
+  .contact .section-tag { color: var(--golden); }
+  .contact .section-title { color: var(--cream); }
+  .contact-sub {
+    font-size: 18px;
+    opacity: .75;
+    max-width: 500px;
+    margin: 16px auto 52px;
+    line-height: 1.7;
+  }
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .full { grid-column: 1/-1; }
+  .form-group label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--golden);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(245,238,216,.18);
+    border-radius: 3px;
+    color: var(--cream);
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--golden); }
+  .form-group select option { background: var(--earth); }
+  .form-group textarea { height: 110px; resize: vertical; }
+  .submit-btn {
+    grid-column: 1/-1;
+    padding: 16px;
+    background: var(--golden);
+    color: var(--earth);
+    border: none;
+    border-radius: 3px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .3s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--cream); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #100a04;
+    color: rgba(245,238,216,.4);
+    padding: 36px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--golden);
+  }
+  .footer-copy { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.1em; }
+  .footer-links { display:flex; gap:22px; }
+  .footer-links a {
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:rgba(245,238,216,.35);
+    text-decoration:none;
+    transition:color .2s;
+  }
+  .footer-links a:hover { color:var(--golden); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:960px){
+    nav { padding:16px 24px; }
+    .nav-links { display:none; }
+    .stats { grid-template-columns:repeat(2,1fr); padding:36px 24px; }
+    .featured,.video-gallery,.showcase,.about,.contact { padding:70px 24px; }
+    .featured-wrap { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .showcase-grid { grid-template-columns:1fr; }
+    .about { grid-template-columns:1fr; gap:40px; }
+    .contact-form { grid-template-columns:1fr; }
+    .full { grid-column:1; }
+    .submit-btn { grid-column:1; }
+    footer { flex-direction:column; gap:18px; text-align:center; padding:32px 24px; }
+  }
+  @media(max-width:580px){
+    .gallery-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tamil<span>Nadu</span> Farms</div>
+  <ul class="nav-links">
+    <li><a href="#gallery">Videos</a></li>
+    <li><a href="#showcase">Showcase</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+   <a  class="nav-cta" href="https://dhanu-shb.github.io/faming../"> Start Growing</a>
+</nav>
+</nav>
+
+<!-- HERO with video background -->
+<section class="hero">
+  <video class="hero-video-bg" autoplay muted loop playsinline>
+    <source src="WhatsApp Video 2026-05-04 at 3.11.41 PM.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tamil Nadu · Fields in Motion</div>
+    <h1 class="hero-title">The Living<br><em>Farm</em></h1>
+    <p class="hero-sub">Real stories, real soil, real people — witness the heartbeat of Tamil Nadu's farming communities through the lens of those who live it every day.</p>
+    <div class="hero-scroll">
+      <a href="https://dhanu-shb.github.io/faming../" target="_blank"><button class="btn">🌾 My🌱 Faming website 🌾 </button></a>
+    </div>
+  </div>
+</section>
+
+
+<style>
+
+/* RESET */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 🔥 Background Video */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(40%);
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.5);
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+/* 🎬 Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* ✨ Text Animation */
+.hero h2 {
+  font-size: 50px;
+  animation: fadeInDown 1.5s ease;
+}
+
+.hero p {
+  font-size: 20px;
+  animation: fadeInUp 2s ease;
+}
+
+/* 🔥 Button Animation */
+.btn {
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #ff416c;
+}
+
+/* Glow + Zoom */
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff4b2b, 0 0 40px #ff416c;
+}
+
+/* Section */
+.section {
+  padding: 60px 20px;
+  background: black;
+  text-align: center;
+}
+
+/* Video */
+.video-box video {
+  width: 80%;
+  border-radius: 10px;
+  margin-top: 20px;
+  transition: 0.5s;
+}
+
+/* Zoom on hover */
+.video-box video:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  background: #111;
+  text-align: center;
+  padding: 20px;
+}
+
+/* 🎬 Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
+</head>
+
+<!-- HERO with video background -->
+ <section class="hero">
+  <video class="hero-video-bg" autoplay muted loop playsinline>
+    <source src="WhatsApp Video 2026-04-30 at 4.05.35 PM.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"></div>
+    <h1 class="hero-title"><br><em></em></h1>
+    <p class="hero-sub"></p>
+    <div class="hero-scroll">
+       <a href="https://www.instagram.com/baskar_ff__off?igsh=MXF1aGVuZmJmNzBoMQ==" target="_blank"><button class="btn">🖼️ Instagram ID</button></a>
+    
+       </div>
+</section>
+<style>
+
+/* RESET */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 🔥 Background Video */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(40%);
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.5);
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+/* 🎬 Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* ✨ Text Animation */
+.hero h2 {
+  font-size: 50px;
+  animation: fadeInDown 1.5s ease;
+}
+
+.hero p {
+  font-size: 20px;
+  animation: fadeInUp 2s ease;
+}
+
+/* 🔥 Button Animation */
+.btn {
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  border: none;
+  color: rgb(82, 5, 5);
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #ff416c;
+}
+
+/* Glow + Zoom */
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff4b2b, 0 0 40px #ff416c;
+}
+
+/* Section */
+.section {
+  padding: 60px 20px;
+  background: black;
+  text-align: center;
+}
+
+/* Video */
+.video-box video {
+  width: 80%;
+  border-radius: 10px;
+  margin-top: 20px;
+  transition: 0.5s;
+}
+
+/* Zoom on hover */
+.video-box video:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  background: #111;
+  text-align: center;
+  padding: 20px;
+}
+
+/* 🎬 Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+      
+
+  
+
+  
+    
+   
+   
+   
+    </div>
+  
+</section>
+
+<!-- STATS -->
+ <head>
+<div class="stats">
+  <div><div class="stat-num">11</div><div class="stat-lbl">Field Videos</div></div>
+  <div><div class="stat-num">7.6M+</div><div class="stat-lbl">Farming Families</div></div>
+  <div><div class="stat-num">5.3M</div><div class="stat-lbl">Hectares Cultivated</div></div>
+  <div><div class="stat-num">2000+</div><div class="stat-lbl">Years of Heritage</div></div>
+</div>
+</head>
+
+<!-- FEATURED VIDEO -->
+<section class="featured" id="featured">
+  <div class="section-head">
+    <p class="section-tag">Featured Film</p>
+    <h2 class="section-title">பனைமரம் 🌴<br> நுங்கு சாப்பிடலாம் 🍈</h2>
+  </div>
+  <div class="featured-wrap">
+    <div class="featured-player">
+      <video controls preload="metadata" poster="">
+        <source src="WhatsApp Video 2026-04-26 at 3.43.38 PM.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="featured-info">
+      <p class="section-tag">From the Field</p>
+      <h2>🌴 பனைமரம் போல வாழ்வோம்</h2>
+      <p> பனைமரம் உயரமாக வளர்ந்தாலும், தன் பயனை மற்றவர்களுக்கு கொடுக்கிறது
+அது எந்த சூழலிலும் நிமிர்ந்து நிற்கிறது
+மெதுவாக வளர்ந்தாலும், நீண்ட காலம் பயன்படுகிறது.</p>
+      <p>Each frame tells the story of a people whose relationship with the land stretches back over two thousand years, unchanged in spirit even as the world around them transforms.</p>
+    </div>
+  </div>
+</section>
+
+<section class="featured" id="featured">
+  <div class="section-head">
+    <p class="section-tag">Featured Film</p>
+    <h2 class="section-title">Swimming🏊‍♂️<br>உடல் ஆரோக்கியம் மேம்படும் 💪</h2>
+  </div>
+  <section class="hero">
+ 
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tamil Nadu · Fields in Motion</div>
+    <h1 class="hero-title">KM Boys<br><em>Farm</em></h1>
+    <p class="hero-sub">Real stories, real soil, real people — witness the heartbeat of Tamil Nadu's farming communities through the lens of those who live it every day.</p>
+    <div class="hero-scroll">
+      <a href="#gallery"><span class="scroll-line"></span>
+    </div>
+  </div>
+
+  <div class="featured-wrap">
+    <div class="featured-player">
+      <video controls preload="metadata" poster="">
+        <source src="WhatsApp Video 2026-04-30 at 4.28.52 PM.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="featured-info">
+       <div class="featured-player">
+      <video controls preload="metadata" poster="">
+        <source src="WhatsApp Video 2026-04-30 at 4.21.39 PM.mp4" type="video/mp4">
+      </video>
+     
+  </div>
+</section>
+
+
+
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-tag">Our Story</p>
+    <h2 class="section-title">The Granary of<br>South India</h2>
+    <p>Tamil Nadu's agricultural heritage is one of the oldest on earth. Fed by the Kaveri, Palar, and Vaigai rivers, these delta lands have sustained rice cultivation for over two millennia.</p>
+    <p>From small family farms in Thanjavur to the mango orchards of Salem and banana plantations of Theni — these videos document a living tradition, a culture of cultivation that feeds not just a state, but a nation.</p>
+  </div>
+  <div class="about-cards">
+    <div class="about-card">
+      <div class="about-card-icon">🌾</div>
+      <div>
+        <h4>Ancient Rice Varieties</h4>
+        <p>Samba, Ponni, Mappillai Samba — native varieties with centuries of heritage, revived by passionate farmers who know the true value of seed.</p>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">💧</div>
+      <div>
+        <h4>Water & the Kaveri</h4>
+        <p>The Kaveri river system has supported Tamil delta farming since antiquity. Ancient canals, tanks, and sluices still channel water to millions of acres.</p>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🐂</div>
+      <div>
+        <h4>Cattle Culture</h4>
+        <p>Jallikattu, ox-ploughing, and native cattle breeds are inseparable from Tamil farming identity — an unbroken bond between farmer and animal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-tag">Get in Touch</p>
+  <h2 class="section-title">Join Our<br>Community</h2>
+  <p class="contact-sub">Whether you are a farmer, researcher, buyer, or someone who loves the land — connect with us.</p>
+  <form class="contact-form" onsubmit="return false;">
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Eg. Murugan Selvam">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>District</label>
+      <select>
+        <option value="">Select district…</option>
+        <option>Thanjavur</option><option>Tiruvarur</option>
+        <option>Nagapattinam</option><option>Erode</option>
+        <option>Coimbatore</option><option>Theni</option>
+        <option>Salem</option><option>Dindigul</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>I Am A</label>
+      <select>
+        <option value="">Select role…</option>
+        <option>Farmer</option><option>Researcher</option>
+        <option>NGO / Organisation</option>
+        <option>Buyer / Trader</option>
+        <option>Interested Citizen</option>
+      </select>
+    </div>
+    <div class="form-group full">
+      <label>Your Message</label>
+      <textarea placeholder="Share your story or ask a question…"></textarea>
+    </div>
+    <button class="submit-btn" type="submit">Send Message →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TamilNadu Farms</div>
+  <div class="footer-copy">© 2026 — Celebrating the Farmers of Tamil Nadu</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
